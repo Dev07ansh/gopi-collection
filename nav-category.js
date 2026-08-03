@@ -34,7 +34,7 @@ const shopItems = [
   { img: './images/Mens/Lowers/lower-men-1.png',           hoverImg: './images/Mens/Lowers/1.png', alt: 'Lowers', label: 'Lowers',    href: 'Shop.html?gender=Men&category=Lowers' },
   { img: './images/Mens/Tshirt/tshirt-12.png',             hoverImg: './images/Mens/Tshirt/tshirt-12.png', alt: 'Polos',   label: 'Polo Tshirt',      href: 'Shop.html?gender=Men&category=T-Shirts' },
   { img: './images/Mens/Jeans/1.png',                      hoverImg: './images/Mens/Jeans/jeans-1.png', alt: 'Jeans',      label: 'Jeans',         href: 'Shop.html?gender=Men&category=Jeans' }, 
-  { img: './images/Mens/Kurta-Pajama/kurta-pajama-1.png',  hoverImg: './images/Mens/Kurta-Pajama/1.png', alt: 'Kurta',      label: 'Kurta-Pajama',  href: 'Shop.html?gender=Men&category=Kurta-Pajama' },
+  { img: './images/Mens/Kurta-pajama/kurta-pajama-1.png',  hoverImg: './images/Mens/Kurta-pajama/1.png', alt: 'Kurta',      label: 'Kurta-Pajama',  href: 'Shop.html?gender=Men&category=Kurta-Pajama' },
   { img: './images/Suits/suryajyoti/suryajyoti-3.png',     hoverImg: './images/Suits/suryajyoti/suryajyoti-3.png', alt: 'Suits',    label: 'CottonSuits',       href: 'Shop.html?gender=Women&category=Kurta Sets and Salwar Suits' },
   { img: './images/Mens/Casual-shirts/casual-shirt-1.png', hoverImg: './images/Mens/Casual-shirts/1.png', alt: 'Shirts',     label: 'Casual Shirts', href: 'Shop.html?gender=Men&category=Casual Shirts' },
 ];
