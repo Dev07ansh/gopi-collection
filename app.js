@@ -42,41 +42,108 @@
 
 (function mobileNav() {
   const MOBILE_BREAKPOINT = 900;
-  const toggleBtn = document.getElementById('navToggle');
-  const collapse  = document.getElementById('navCollapse');
+  const toggleBtn    = document.getElementById('navToggle');
+  const collapse      = document.getElementById('navCollapse');
+  const closeBtn       = document.getElementById('navSliderClose');
+  const overlay        = document.getElementById('navOverlay');
+  const searchToggle    = document.getElementById('navSearchToggle');
+  const searchWrap       = document.getElementById('navSearchMobile');
   if (!toggleBtn || !collapse) return;
+
+  function lockBody(shouldLock) {
+    document.body.classList.toggle('nav-locked', shouldLock);
+  }
+
+  function isMenuOpen()   { return collapse.classList.contains('open'); }
+  function isSearchOpen() { return !!(searchWrap && searchWrap.classList.contains('open')); }
 
   function closeMenu() {
     collapse.classList.remove('open');
     toggleBtn.setAttribute('aria-expanded', 'false');
     document.querySelectorAll('.nav-item.dropdown.open')
       .forEach(item => item.classList.remove('open'));
+    if (overlay && !isSearchOpen()) overlay.classList.remove('open');
+    if (!isSearchOpen()) lockBody(false);
+  }
+
+  function closeSearch() {
+    if (!searchWrap) return;
+    searchWrap.classList.remove('open');
+    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'false');
+    if (overlay && !isMenuOpen()) overlay.classList.remove('open');
+    if (!isMenuOpen()) lockBody(false);
+  }
+
+  function openMenu() {
+    if (isSearchOpen()) closeSearch();
+    collapse.classList.add('open');
+    toggleBtn.setAttribute('aria-expanded', 'true');
+    if (overlay) overlay.classList.add('open');
+    lockBody(true);
+  }
+
+  function openSearch() {
+    if (!searchWrap) return;
+    if (isMenuOpen()) closeMenu();
+    searchWrap.classList.add('open');
+    if (searchToggle) searchToggle.setAttribute('aria-expanded', 'true');
+    if (overlay) overlay.classList.add('open');
+    lockBody(true);
+    const input = searchWrap.querySelector('.search-input');
+    if (input) setTimeout(() => input.focus(), 260);
   }
 
   toggleBtn.addEventListener('click', () => {
-    const nowOpen = collapse.classList.toggle('open');
-    toggleBtn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
-    if (!nowOpen) {
-      document.querySelectorAll('.nav-item.dropdown.open')
-        .forEach(item => item.classList.remove('open'));
-    }
+    if (isMenuOpen()) closeMenu(); else openMenu();
   });
 
-  // Tap-to-expand Men/Women/Kids accordions on mobile only
-  document.querySelectorAll('.nav-item.dropdown').forEach(item => {
-    const link = item.querySelector(':scope > .nav-link');
-    if (!link) return;
-    link.addEventListener('click', (e) => {
-      if (window.innerWidth > MOBILE_BREAKPOINT) return; // desktop keeps :hover
-      e.preventDefault();
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.nav-item.dropdown.open')
-        .forEach(el => el.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
+  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+
+  if (searchToggle) {
+    searchToggle.addEventListener('click', () => {
+      if (isSearchOpen()) closeSearch(); else openSearch();
     });
+  }
+
+  if (overlay) {
+    overlay.addEventListener('click', () => { closeMenu(); closeSearch(); });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeMenu(); closeSearch(); }
   });
 
-  // Tapping a real link (Home, Contact, category links) closes the mobile menu
+  // Tap-to-expand Men/Women/Kids accordions on mobile only — opening one
+  // closes any other that's already open.
+  document.querySelectorAll(".nav-item.dropdown").forEach((item) => {
+
+    const link = item.querySelector(".nav-link");
+    if (!link) return;
+
+    link.addEventListener("click", function (e) {
+
+        if (window.innerWidth > MOBILE_BREAKPOINT) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const isOpen = item.classList.contains("open");
+
+        // Close every dropdown
+        document.querySelectorAll(".nav-item.dropdown").forEach((el) => {
+            el.classList.remove("open");
+        });
+
+        // Toggle current dropdown
+        if (!isOpen) {
+            item.classList.add("open");
+        }
+
+    });
+
+});
+
+  // Tapping a real link (Home, Contact, category links) closes the drawer
   collapse.querySelectorAll('a:not(.nav-link)').forEach(a => {
     a.addEventListener('click', () => {
       if (window.innerWidth > MOBILE_BREAKPOINT) return;
@@ -84,9 +151,9 @@
     });
   });
 
-  // Collapse the mobile menu again if the viewport is resized back to desktop
+  // Collapse everything again if the viewport is resized back to desktop
   window.addEventListener('resize', () => {
-    if (window.innerWidth > MOBILE_BREAKPOINT) closeMenu();
+    if (window.innerWidth > MOBILE_BREAKPOINT) { closeMenu(); closeSearch(); }
   });
 })();
 

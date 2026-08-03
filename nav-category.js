@@ -2,10 +2,10 @@
 
 
 const featuredCards = [
-  { img: './images/hero-featured-1.png',         hoverImg: '', alt: 'Hoodies',     title: 'Hoodies & Jackets',     desc: 'Warm, stylish & comfortable', href: 'Shop.html?gender=Men&category=Sweatshirts' },
-  { img: './images/hero-featured-2.png',         hoverImg: '', alt: 'Co-ords',     title: 'Co-ord Sets',           desc: 'Perfect matching outfits',    href: 'Shop.html?gender=Men&category=Co-ord Sets' },
-  { img: './images/hero-featured-3.png',         hoverImg: '', alt: 'Tracksuits',  title: 'Super soft Tracksuits', desc: 'Premium Comfort & Fit',       href: 'Shop.html?gender=Men&category=Track pants & Joggers' },
-  { img: './images/hero-featured-4.png',         hoverImg: '', alt: 'Silk Saree',  title: 'Silk Saree',            desc: 'Lavender Satin Silk Saree',   href: 'Shop.html?gender=Men&category=Sarees' },
+  { img: './images/hero-featured-1.png',         hoverImg: '', alt: 'Kids wear',    title: 'Kids Collection',   desc: 'Bright, playful outfits they\'ll love.', href: 'Shop.html?gender=Kids&category=Kids%20T-Shirts' },
+  { img: './images/hero-featured-2.png',         hoverImg: '', alt: 'Mens wear',    title: 'Modern Essentials', desc: 'Perfect matching outfits',    href: 'Shop.html?gender=Men&category=Casual%20Shirts' },
+  { img: './images/hero-featured-3.png',         hoverImg: '', alt: 'Co-ord Sets',  title: 'Co-ord Sets',       desc: 'Super soft Tracksuits',       href: 'Shop.html?gender=Women&category=Co-ord Sets' },
+  { img: './images/hero-featured-4.png',         hoverImg: '', alt: 'Saree',        title: 'Designer Sarees',   desc: 'Crafted to celebrate every occasion.',   href: 'Shop.html?gender=Women&category=Sarees' },
 ];
 
 const cardContainer = document.getElementById('card-container');
@@ -30,12 +30,12 @@ if (cardContainer) {
 // ── 2. SHOP COLLECTION CARDS (index.html shop section) ───────────────────────
 
 const shopItems = [
-  { img: './images/saree-1.png',    hoverImg: './images/saree-1.png', alt: 'Sarees',    label: 'Sarees',       href: 'Shop.html?gender=Women&category=Sarees' },
+  { img: './images/saree-1.png',                           hoverImg: './images/saree-1.png', alt: 'Sarees',    label: 'Sarees',       href: 'Shop.html?gender=Women&category=Sarees' },
   { img: './images/Mens/Lowers/lower-men-1.png',           hoverImg: './images/Mens/Lowers/1.png', alt: 'Lowers', label: 'Lowers',    href: 'Shop.html?gender=Men&category=Lowers' },
-  { img: './images/Mens/Tshirt/tshirt-12.png',             hoverImg: './images/Mens/Tshirt/tshirt-12.png', alt: 'Polos',   label: 'Polo Tshirt',      href: 'Shop.html?gender=Men&category=Tshirts' },
+  { img: './images/Mens/Tshirt/tshirt-12.png',             hoverImg: './images/Mens/Tshirt/tshirt-12.png', alt: 'Polos',   label: 'Polo Tshirt',      href: 'Shop.html?gender=Men&category=T-Shirts' },
   { img: './images/Mens/Jeans/1.png',                      hoverImg: './images/Mens/Jeans/jeans-1.png', alt: 'Jeans',      label: 'Jeans',         href: 'Shop.html?gender=Men&category=Jeans' }, 
   { img: './images/Mens/Kurta-Pajama/kurta-pajama-1.png',  hoverImg: './images/Mens/Kurta-Pajama/1.png', alt: 'Kurta',      label: 'Kurta-Pajama',  href: 'Shop.html?gender=Men&category=Kurta-Pajama' },
-  { img: './images/Suits/suryajyoti/suryajyoti-3.png',     hoverImg: './images/Suits/suryajyoti/suryajyoti-3.png', alt: 'Suits',    label: 'CottonSuits',       href: 'Shop.html?gender=Women&category=Suits' },
+  { img: './images/Suits/suryajyoti/suryajyoti-3.png',     hoverImg: './images/Suits/suryajyoti/suryajyoti-3.png', alt: 'Suits',    label: 'CottonSuits',       href: 'Shop.html?gender=Women&category=Kurta Sets and Salwar Suits' },
   { img: './images/Mens/Casual-shirts/casual-shirt-1.png', hoverImg: './images/Mens/Casual-shirts/1.png', alt: 'Shirts',     label: 'Casual Shirts', href: 'Shop.html?gender=Men&category=Casual Shirts' },
 ];
 
