@@ -503,7 +503,8 @@ const COLOUR_HEX = {
   'Light Purple': '#8162be', 'Peach': '#fdac65', 'Light Blue': '#add8e6', 
   'Dark Green': '#006400', 'Brown': '#7d3f01', 'Baby Pink': '#f4c2c2',
   'Yellow': '#ffff00d0', 'Cream': '#FFFDD0','Light Green': '#90ee90',
-  'Dark Blue': '#01014f', 'Olive': '#636B2F'
+  'Dark Blue': '#01014f', 'Olive': '#636B2F', 'Indigo Blue': '#2A4260', 
+  'Marron': '#800000', 'Cyan': '#00FFFF',
 };
 
 function openModal(productIndex, preferredColour) {
